@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Fatima</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      font-family: 'Georgia', serif;
+    }
+
+    /* Stars */
+    .star {
+      position: absolute;
+      color: gold;
+      font-size: 20px;
+      animation: twinkle 2s infinite;
+      cursor: pointer;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 0.2; }
+    }
+
+    /* Button */
+    #showCertificate {
+      display: none;
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: gold;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      color: black;
+      transition: 0.3s;
+    }
+
+    #showCertificate:hover {
+      background: #ffd700;
+      transform: scale(1.05);
+    }
+
+    /* Certificate */
+    #certificate {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      max-width: 600px;
+      padding: 30px;
+      text-align: center;
+      background: #fff8dc;
+      border: 8px solid transparent;
+      border-image: linear-gradient(45deg, gold, darkorange, gold) 1;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+      border-radius: 20px;
+      font-family: 'Georgia', serif;
+      z-index: 10;
+    }
+
+    #certificate h1 {
+      margin: 0;
+      font-size: 28px;
+      color: darkred;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Ribbon effect */
+    #certificate h1::before,
+    #certificate h1::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 60px;
+      height: 8px;
+      background: crimson;
+    }
+    #certificate h1::before {
+      left: -70px;
+    }
+    #certificate h1::after {
+      right: -70px;
+    }
+
+    #certificate h2 {
+      font-size: 24px;
+      color: darkblue;
+      margin-top: 20px;
+    }
+
+    #certificate p {
+      font-size: 18px;
+      color: black;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    /* Music controls */
+    #musicControls {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 8px 15px;
+      border-radius: 10px;
+      color: gold;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Stars -->
+  <div id="stars"></div>
+
+  <!-- Button -->
+  <button id="showCertificate">When you're done watching the stars, click me ✨</button>
+
+  <!-- Certificate -->
+  <div id="certificate">
+    <h1>Certificate of Strength</h1>
+    <h2>Presented to Fatima 🌸</h2>
+    <p>
+      For being incredibly <b>brave, strong, and inspiring</b>.<br>
+      Even when life gets tough, you shine brighter than the stars above. ✨<br><br>
+      Always remember — I am <b>proud of you</b>, I admire you, and<br>
+      I love you endlessly. ❤️
+    </p>
+  </div>
+
+  <!-- Music -->
+  <audio id="bgMusic" loop autoplay>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+  <div id="musicControls">⏸ Pause Music</div>
+
+  <script>
+    const messages = [
+      "You are my shining star, Fatima 🌟",
+      "No matter how tired you feel, you always stay strong 💪",
+      "Your heart is pure and full of love ❤️",
+      "I admire your strength every single day ✨",
+      "You are magical, just like these stars 🌌",
+      "I am proud of you more than words can say 🌹",
+      "Fatima, you are my safe place 💖"
+    ];
+
+    const starsContainer = document.getElementById("stars");
+    let tappedStars = 0;
+
+    // Create stars
+    for (let i = 0; i < messages.length; i++) {
+      const star = document.createElement("div");
+      star.classList.add("star");
+      star.innerHTML = "★";
+      star.style.top = Math.random() * window.innerHeight + "px";
+      star.style.left = Math.random() * window.innerWidth + "px";
+
+      // On tap/click show message
+      star.addEventListener("click", () => {
+        alert(messages[i]);
+        star.remove();
+        tappedStars++;
+        if (tappedStars === messages.length) {
+          document.getElementById("showCertificate").style.display = "block";
+        }
+      });
+
+      starsContainer.appendChild(star);
+    }
+
+    // Show certificate
+    document.getElementById("showCertificate").addEventListener("click", () => {
+      document.getElementById("certificate").style.display = "block";
+      document.getElementById("showCertificate").style.display = "none";
+    });
+
+    // Music controls
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicControls");
+
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        musicBtn.textContent = "⏸ Pause Music";
+      } else {
+        music.pause();
+        musicBtn.textContent = "▶ Play Music";
+      }
+    });
+  </script>
+</body>
+</html>
